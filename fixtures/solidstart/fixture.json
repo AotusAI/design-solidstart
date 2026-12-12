@@ -1,0 +1,21 @@
+{
+  "adapter": "solidstart",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "title",
+          "expect": "src/routes/index.tsx:4"
+        },
+        {
+          "id": "btn",
+          "expect": "src/components/Counter.tsx:2"
+        }
+      ]
+    }
+  ],
+  "production": {
+    ".output/public/index.html": "<h1 class=\"title\">Solid home</h1>\n"
+  }
+}

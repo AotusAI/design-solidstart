@@ -1,0 +1,121 @@
+{
+  "id": "solidstart",
+  "name": "SolidStart and Solid",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "react-vite",
+    "html-tailwind"
+  ],
+  "description": "SolidStart apps and Solid on Vite.",
+  "detect": {
+    "files": [
+      "app.config.{ts,js}",
+      "vite.config.{js,ts,mjs}",
+      "src/routes/**/*.{tsx,jsx}"
+    ],
+    "deps": [
+      "solid-js",
+      "@solidjs/start"
+    ],
+    "requireFiles": [
+      "src/**/*.{tsx,jsx}"
+    ],
+    "weights": {
+      "file": 0.2,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "npm run dev",
+    "url": "http://localhost:3000",
+    "alternatives": [
+      {
+        "when": "vite.config.{js,ts,mjs}",
+        "command": "npm run dev",
+        "url": "http://localhost:5173"
+      },
+      {
+        "when": "pnpm-lock.yaml",
+        "command": "pnpm run dev"
+      },
+      {
+        "when": "yarn.lock",
+        "command": "yarn dev"
+      },
+      {
+        "when": "bun.lock{,b}",
+        "command": "bun run dev"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "solid-locator"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "src/components/**/*.{tsx,jsx}"
+    ],
+    "exclude": [
+      "**/*.test.*"
+    ],
+    "kind": "solid-component"
+  },
+  "styling": [
+    {
+      "glob": "*.module.{css,scss}",
+      "kind": "css-modules"
+    },
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "tailwind"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/app.css"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npm run build"
+    ],
+    "outputGlobs": [
+      ".output/**/*.{js,html}",
+      "dist/**/*.{js,html}"
+    ],
+    "forbidden": [
+      "data-source-loc"
+    ]
+  },
+  "promote": {
+    "routeFile": "src/routes/{route}.tsx",
+    "indexFile": "src/routes/index.tsx",
+    "componentFile": "src/components/{name}.tsx",
+    "assetDir": "public/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "public/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "src/fonts.css",
+    "motion": "css",
+    "rules": "Write a Solid component with a default export for a route. Use class=, not className. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    }
+  ],
+  "editRulesFile": "skills/solidstart-design/SKILL.md"
+}
