@@ -15,7 +15,16 @@
       ]
     }
   ],
+  "project": {
+    "app.config.ts": "import { defineConfig } from \"@solidjs/start/config\";\nexport default defineConfig({});\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"solid-js\": \"^1.9.0\",\n    \"@solidjs/start\": \"^1.0.0\"\n  },\n  \"devDependencies\": {}\n}\n",
+    "src/components/Counter.tsx": "export default function Counter() {\n  return <button class=\"btn\">Count</button>;\n}\n",
+    "src/routes/index.tsx": "export default function Home() {\n  return (\n    <main>\n      <h1 class=\"title\">Solid home</h1>\n    </main>\n  );\n}\n"
+  },
   "production": {
     ".output/public/index.html": "<h1 class=\"title\">Solid home</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<main data-source-loc=\"/project/src/routes/index.tsx:3:5\"><h1 id=\"title\" data-source-loc=\"/project/src/routes/index.tsx:4:7\" class=\"title\">Solid home</h1><button id=\"btn\" data-source-loc=\"src/components/Counter.tsx:2:10\" class=\"btn\">Count</button></main>\n"
   }
 }
